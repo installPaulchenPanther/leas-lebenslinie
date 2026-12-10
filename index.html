@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leas Lebenslinie</title>
+<meta name="claude:search" content="Interaktives Arbeitsblatt zum Lebensliniendiagramm für Geografie und wirtschaftliche Bildung. Man liest zwölf Stationen aus dem Leben der erfundenen Lea und setzt für jede Station direkt im Diagramm einen Punkt für ihr Lebensgefühl. Die Linie wächst über grauen Säulen mit ihrem Schuldenstand. Gestaltet wie ein gedrucktes Arbeitsblatt mit Punktraster, Serifenschrift, Grau und einem Rot.">
+<meta name="description" content="Leas Lebenslinie: Material M2 und M3 zum Ausfüllen am Handy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ein gedrucktes Arbeitsblatt für eine 3. Klasse, sachlich und freundlich, kein Spiel
+   IDEA: das Blatt M3 selbst: Punktraster, graue Schuldensäulen, man setzt den Punkt mit dem Finger
+   PICTURE: das Diagramm, groß und oben; es bleibt am Handy stehen, während man liest
+   COLOUR and TYPE: Papierweiß, Tinte #17202a, Grau für Schulden, ein Rot für das Jetzt; Source Serif 4 + Source Sans 3 wie Georgia/Calibri der Folien
+   LAYOUT: Kopfzeile wie am Blatt, Titel, Diagramm, darunter die Station als große Ziffer mit Text, ohne Kästen */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111821);--ink:light-dark(#17202a,#e9edf1);--mut:light-dark(#5f6670,#9aa3ad);
+--bar:light-dark(#d3d5d9,#34404d);--dot:light-dark(#b9bdc3,#3d4957);--rule:light-dark(#e4e6e9,#263240);--red:light-dark(#b3261e,#e0574c);--tint:light-dark(#fbf3f2,#221a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",Calibri,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.sheet{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--ink);padding:14px 0 8px;margin-bottom:22px}
+h1{font:600 clamp(34px,6.4vw,50px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+.lead{margin:0 0 6px;max-width:60ch}
+.how{margin:0 0 18px;color:var(--mut);max-width:60ch}
+.fig{position:relative;height:clamp(290px,50vw,420px);margin:0 0 6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;padding:18px 0 6px;border-top:1px solid var(--rule)}
+.num{font:600 clamp(64px,12vw,96px)/.85 "Source Serif 4",Georgia,serif;color:var(--red);grid-row:span 2}
+.meta{font-size:15px;color:var(--mut);align-self:end}.meta b{color:var(--ink);font-weight:700;white-space:nowrap}
+.story{margin:2px 0 0;max-width:60ch}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline dotted var(--red) 2px;text-underline-offset:4px;cursor:pointer}
+.def{margin:10px 0 0;font-size:15.5px;color:var(--mut);max-width:60ch}.def b{color:var(--ink)}
+.feel{display:flex;align-items:center;gap:12px;margin:22px 0 6px;flex-wrap:wrap}
+.feel .lab{font-size:15px;color:var(--mut);flex-basis:100%}
+.out{font:600 26px/1 "Source Serif 4",Georgia,serif;min-width:7.2em;text-align:center;white-space:nowrap}
+.out small{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--mut);margin-top:4px}
+.btn{min-height:46px;min-width:46px;padding:0 20px;border-radius:999px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);transition:transform .12s,background-color .12s}
+.btn.sq{padding:0;font-size:24px;line-height:1}
+.btn.go{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.985);transition-duration:.09s}
+@media(hover:hover) and (pointer:fine){.btn:hover:not(:disabled){transform:translateY(-1px);background:color-mix(in srgb,var(--bg) 86%,var(--ink));transition-duration:.15s}.btn.go:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 86%,var(--bg))}}
+.btn:focus-visible,.term:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}.row .go{margin-left:auto}
+.end{padding:18px 0 0;border-top:1px solid var(--rule)}
+.end h2{font:600 28px/1.1 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+.end ol{padding-left:1.2em;margin:0 0 14px;max-width:60ch}.end li{margin:4px 0}
+[hidden]{display:none!important}
+details{margin:34px 0 0;border-top:1px solid var(--ink)}
+summary{cursor:pointer;font:600 20px "Source Serif 4",Georgia,serif;min-height:52px;display:flex;align-items:center;list-style:none}
+summary::after{content:"+";margin-left:auto;font:400 26px "Source Sans 3",sans-serif;color:var(--mut)}details[open] summary::after{content:"−"}
+dl{margin:0 0 6px;columns:2 300px;column-gap:32px}dt{font-weight:700;break-after:avoid}dd{margin:0 0 12px;break-inside:avoid;color:var(--mut)}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--rule);margin:30px 0 0;padding:12px 0 28px}
+.enter{animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{r:0}}
+.pt{animation:pop .16s ease-out}
+@media(max-width:600px){.fig{position:sticky;top:0;z-index:2;height:250px;background:var(--bg);margin:0 -16px;padding:0;border-bottom:1px solid var(--rule)}.st{border-top:0}}
+@media(prefers-reduced-motion:reduce){.enter,.pt{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sheet"><span>GWB · 3b · Verschuldung und Überschuldung</span><span>M2 + M3</span></div>
+  <header class="enter">
+    <h1>Leas Lebenslinie</h1>
+    <p class="lead">Lea ist 14, als die Geschichte beginnt, und 22 am Ende. Ihr begleitet sie durch zwölf Stationen.</p>
+    <p class="how">Lest zu zweit eine Station. Setzt dann im Diagramm einen Punkt: Wie gut fühlt sich Lea gerade? Die grauen Säulen zeigen ihre Schulden.</p>
+  </header>
+</div>
+<div class="wrap">
+  <div class="fig enter" id="fig"><svg id="chart" role="img" aria-label="Lebensliniendiagramm mit Leas Lebensgefühl und ihren Schulden je Station"></svg></div>
+
+  <section class="st" id="card" aria-live="polite">
+    <div class="num" id="num">1</div>
+    <div class="meta" id="meta"></div>
+    <div><p class="story" id="story"></p><p class="def" id="def" hidden></p></div>
+  </section>
+  <div id="ctl">
+    <div class="feel">
+      <span class="lab">Leas Lebensgefühl an dieser Station</span>
+      <button class="btn sq" id="down" aria-label="Schlechter">−</button>
+      <output class="out" id="out" aria-live="polite">noch offen<small>tippt ins Diagramm</small></output>
+      <button class="btn sq" id="up" aria-label="Besser">+</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="prev">Zurück</button>
+      <button class="btn go" id="next">Nächste Station</button>
+    </div>
+  </div>
+
+  <section class="end" id="end" hidden>
+    <h2>Vergleicht eure Linie</h2>
+    <ol>
+      <li>Schaut auf Station 7 und 8 und auf die grauen Säulen. Was fällt euch auf?</li>
+      <li>Warum sehen die Linien bei Station 2 und 5 bei anderen Paaren anders aus?</li>
+    </ol>
+    <p><b>Zusatzaufgabe:</b> Ab welcher Station kann Lea ihre Schulden nicht mehr aus eigener Kraft zurückzahlen? Tippt auf die Zahl unter der Säule. Dort erscheint ein roter Stern.</p>
+    <div class="row">
+      <button class="btn" id="edit">Punkte ändern</button>
+      <button class="btn" id="reset">Neu beginnen</button>
+    </div>
+  </section>
+
+  <details>
+    <summary>Wörterkiste</summary>
+    <dl id="words"></dl>
+  </details>
+  <p class="foot">Material M2 und M3 aus dem Lehr-Lern-Arrangement „Jetzt kaufen, später zahlen?“, PS 290201, Universität Wien. Lea ist erfunden, ihre Stationen folgen typischen Verläufen laut ASB Schuldnerberatungen (2026). Methode nach Fridrich (2017).</p>
+</div>
+
+<script>
+{
+const WORDS = {
+  "Zinsen": "der Preis für geliehenes Geld. Wer sich Geld leiht, zahlt später mehr zurück, als er oder sie bekommen hat.",
+  "Überziehungsrahmen": "Betrag, um den man das Konto ins Minus bringen darf. Die Bank borgt das Geld und verlangt dafür hohe Zinsen.",
+  "Nettoeinkommen": "das Geld, das nach Abzug von Steuern und Sozialversicherung wirklich auf dem Konto ankommt.",
+  "Rate": "ein Teilbetrag, der jeden Monat bezahlt wird, bis alles bezahlt ist.",
+  "Kredit": "geliehenes Geld, das mit Zinsen zurückgezahlt werden muss.",
+  "Mahnung": "Brief, der an eine unbezahlte Rechnung erinnert. Oft kostet sie zusätzlich Geld (Mahnspesen).",
+  "Inkassobüro": "Firma, die im Auftrag anderer offene Rechnungen eintreibt.",
+  "Lohnpfändung": "Ein Teil des Lohns wird direkt an die Gläubiger*innen (die Menschen oder Firmen, denen man Geld schuldet) überwiesen.",
+  "Existenzminimum": "der Teil des Lohns, der bei einer Lohnpfändung bleiben muss, damit man leben kann.",
+  "Schuldenberatung": "kostenlose Hilfe für Menschen, die ihre Schulden nicht mehr bezahlen können."
+};
+const S = [
+  [14, 0, "0 €", "Lea wohnt mit ihrer Mutter und ihrem kleinen Bruder in Wien-Floridsdorf. Sie bekommt 40 Euro Taschengeld im Monat und ihr erstes Smartphone mit Wertkarte. Sie teilt sich das Geld gut ein."],
+  [15, 60, "60 €", "In einem Handyspiel gibt es neue Outfits für die Spielfigur. Alle in Leas Freundeskreis haben sie schon. Lea leiht sich 60 Euro von ihrer besten Freundin und kauft Spielwährung."],
+  [16, 0, "0 €", "Lea beginnt eine Lehre als Einzelhandelskauffrau und verdient ihr erstes eigenes Geld. Sie zahlt die 60 Euro zurück und ist stolz darauf."],
+  [18, 300, "300 €", "Lea wird volljährig und eröffnet ein Girokonto. Die Bank gibt ihr einen {Überziehungsrahmen} von 500 Euro. Für den Führerschein überzieht sie das Konto um 300 Euro und zahlt dafür {Zinsen}."],
+  [18, 680, "rund 680 €", "Beim Onlineshopping wählt Lea „Jetzt kaufen, in 30 Tagen bezahlen“. Kopfhörer und Kleidung um 380 Euro kommen sofort. Die Rechnung geht im Mail-Postfach unter. Es kommt eine {Mahnung} mit Mahnspesen."],
+  [19, 2600, "rund 2.600 €", "Lea schließt die Lehre ab und zieht in eine kleine Mietwohnung. Möbel und Waschmaschine kauft sie auf {Raten|Rate}: 24 Monate lang zahlt sie 82 Euro im Monat."],
+  [19, 9600, "rund 9.600 €", "Lea bekommt eine Vollzeitstelle in einem Elektronikmarkt in einem Einkaufszentrum am Stadtrand. Ihr Frühdienst beginnt um 6:30 Uhr, mit Öffis braucht sie über eine Stunde. Sie kauft einen Gebrauchtwagen mit einem {Kredit} über 7.000 Euro."],
+  [20, 10000, "rund 10.000 €", "Lea fühlt sich frei: eigene Wohnung, eigenes Auto, Urlaub mit Freundinnen in Kroatien. Den Urlaub zahlt sie mit dem Konto, das die Bank jetzt bis 1.000 Euro überziehen lässt. Alle {Raten|Rate} zahlt sie pünktlich."],
+  [20, 10300, "rund 10.300 €", "Der Elektronikmarkt schließt die Filiale. Lea ist vier Monate arbeitslos. Das Arbeitslosengeld beträgt etwa 55 Prozent ihres bisherigen {Nettoeinkommens|Nettoeinkommen}. Miete und Raten laufen weiter. Die ersten Raten bleiben unbezahlt, Mahnspesen und Verzugszinsen kommen dazu."],
+  [21, 13000, "rund 13.000 €", "Lea kann Miete und Strom nicht mehr bezahlen. Auf Social Media sieht sie Werbung für einen „Sofortkredit in 10 Minuten“ und nimmt 2.500 Euro auf. Der Kredit ist teuer. Ein {Inkassobüro} schreibt ihr wegen der alten Onlinebestellung."],
+  [21, 13200, "rund 13.200 €", "Lea hat einen neuen Job, verdient aber weniger. Das Gericht hat eine {Lohnpfändung} bewilligt: Ein Teil ihres Lohns geht direkt an die Gläubiger*innen, ihr bleibt nur das {Existenzminimum}. Ihre Chefin erfährt davon. Lea schämt sich, öffnet keine Briefe mehr und schläft schlecht. Ihr Geld reicht nicht mehr für Miete, Essen und Raten."],
+  [22, 13200, "rund 13.200 €", "Leas Freundin begleitet sie zur staatlich anerkannten {Schuldenberatung}. Die Beratung ist kostenlos. Gemeinsam schreiben sie alle Schulden auf und erstellen einen Haushaltsplan. Die Beraterin sagt: „Es gibt einen Weg aus den Schulden.“"]
+];
+const KEY = "lea-lebenslinie-v1";
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let st = { vals: Array(12).fill(null), i: 0, star: null, done: false };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.vals) && s.vals.length === 12) st = Object.assign(st, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const svg = $("chart");
+let geo = null, popped = -1;
+const sign = (v) => v > 0 ? "+" + v : v < 0 ? "−" + -v : "0";
+const word = (v) => v >= 4 ? "sehr gut" : v >= 1 ? "eher gut" : v === 0 ? "weder gut noch schlecht" : v <= -4 ? "sehr schlecht" : "eher schlecht";
+
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 520;
+  const L = narrow ? 34 : 50, R = narrow ? 36 : 58, T = 14, B = narrow ? 40 : 54;
+  const pw = W - L - R, ph = H - T - B, cw = pw / 12;
+  const y = (v) => T + ph / 2 - (v / 5) * (ph / 2 - 6);
+  const yd = (d) => T + ph - (d / 14000) * ph;
+  geo = { L, T, pw, ph, cw, y };
+  let g = "";
+  if (!st.done) g += `<rect x="${L + st.i * cw}" y="${T}" width="${cw}" height="${ph}" fill="var(--tint)"/>`;
+  S.forEach(([, debt], k) => { const bw = cw * .5; if (debt) g += `<rect x="${L + k * cw + (cw - bw) / 2}" y="${yd(debt)}" width="${bw}" height="${T + ph - yd(debt)}" fill="var(--bar)"/>`; });
+  for (let v = -5; v <= 5; v++) {
+    for (let k = 0; k < 12; k++) g += `<circle cx="${L + k * cw + cw / 2}" cy="${y(v)}" r="1.6" fill="var(--dot)"/>`;
+    if (!narrow || v % 5 === 0) g += `<text x="${L - 9}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mut)">${sign(v)}</text>`;
+  }
+  g += `<line x1="${L}" x2="${L + pw}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1"/>`;
+  g += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" stroke="var(--ink)" stroke-width="1"/>`;
+  for (let d = 0; d <= 14000; d += narrow ? 7000 : 2000) g += `<text x="${L + pw + 7}" y="${yd(d) + 4}" font-size="12" fill="var(--mut)">${narrow ? d / 1000 + "k" : d.toLocaleString("de-AT")}</text>`;
+  S.forEach(([age], k) => {
+    const cur = k === st.i && !st.done, x = L + k * cw + cw / 2;
+    g += `<text x="${x}" y="${T + ph + 17}" text-anchor="middle" font-size="12.5" fill="${cur ? "var(--red)" : "var(--ink)"}" font-weight="${cur ? 700 : 400}">${k + 1}</text>`;
+    if (!narrow) g += `<text x="${x}" y="${T + ph + 32}" text-anchor="middle" font-size="11" fill="var(--mut)">${age} J.</text>`;
+  });
+  const pts = st.vals.map((v, k) => v === null ? null : [L + k * cw + cw / 2, y(v)]);
+  let path = "", open = false;
+  pts.forEach((p) => { if (p) { path += (open ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); open = true; } else open = false; });
+  if (path) g += `<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((p, k) => { if (p) { const cur = k === st.i && !st.done; g += `<circle class="${k === popped ? "pt" : ""}" cx="${p[0]}" cy="${p[1]}" r="${cur ? 7.5 : 5}" fill="${cur ? "var(--red)" : "var(--ink)"}" stroke="var(--bg)" stroke-width="2"/>`; } });
+  if (st.star !== null) g += `<text x="${L + st.star * cw + cw / 2}" y="${T + 20}" text-anchor="middle" font-size="22" fill="var(--red)">★</text>`;
+  g += `<text transform="translate(11 ${T + ph / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--ink)">Leas Lebensgefühl</text>`;
+  g += `<text transform="translate(${W - 7} ${T + ph / 2}) rotate(90)" text-anchor="middle" font-size="12" fill="var(--ink)">Schulden in Euro</text>`;
+  g += `<text x="${L + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--ink)">${narrow ? "Station" : "Station und Leas Alter"}</text>`;
+  svg.innerHTML = g;
+  popped = -1;
+}
+
+function show() {
+  const [age, , dtxt, text] = S[st.i];
+  $("card").hidden = st.done; $("ctl").hidden = st.done; $("end").hidden = !st.done;
+  $("num").textContent = st.i + 1;
+  $("meta").innerHTML = `Lea ist ${age} Jahre alt · Schulden: <b>${esc(dtxt)}</b>`;
+  $("story").innerHTML = esc(text).replace(/\{([^}|]+)(?:\|([^}]+))?\}/g, (m, shown, key) => `<button class="term" data-k="${esc(key || shown)}">${shown}</button>`);
+  $("def").hidden = true;
+  const v = st.vals[st.i];
+  $("out").innerHTML = v === null ? "noch offen<small>tippt ins Diagramm</small>" : `${sign(v)}<small>${word(v)}</small>`;
+  $("down").disabled = v !== null && v <= -5; $("up").disabled = v !== null && v >= 5;
+  $("prev").disabled = st.i === 0;
+  $("next").textContent = st.i === 11 ? "Fertig" : "Nächste Station";
+  $("next").disabled = v === null;
+  draw();
+}
+const setVal = (v) => { st.vals[st.i] = Math.max(-5, Math.min(5, v)); popped = st.i; save(); show(); };
+
+svg.addEventListener("click", (e) => {
+  if (!geo) return;
+  const b = svg.getBoundingClientRect(), x = e.clientX - b.left, yy = e.clientY - b.top;
+  const k = Math.floor((x - geo.L) / geo.cw);
+  if (k < 0 || k > 11) return;
+  if (st.done) { if (yy > geo.T + geo.ph) { st.star = st.star === k ? null : k; save(); show(); } return; }
+  if (yy > geo.T + geo.ph) { st.i = k; save(); show(); return; }
+  const v = Math.round(((geo.T + geo.ph / 2 - yy) / (geo.ph / 2 - 6)) * 5);
+  st.i = k; setVal(v);
+});
+$("up").addEventListener("click", () => setVal((st.vals[st.i] ?? 0) + 1));
+$("down").addEventListener("click", () => setVal((st.vals[st.i] ?? 0) - 1));
+$("next").addEventListener("click", () => { if (st.i < 11) st.i++; else st.done = true; save(); show(); if (st.done) $("end").scrollIntoView({ block: "nearest" }); });
+$("prev").addEventListener("click", () => { if (st.i > 0) st.i--; save(); show(); });
+$("edit").addEventListener("click", () => { st.done = false; st.i = 0; save(); show(); });
+$("reset").addEventListener("click", () => { st = { vals: Array(12).fill(null), i: 0, star: null, done: false }; save(); show(); window.scrollTo({ top: 0 }); });
+$("story").addEventListener("click", (e) => {
+  const t = e.target.closest(".term"); if (!t) return;
+  const k = t.dataset.k, d = $("def");
+  d.innerHTML = `<b>${esc(k)}:</b> ${esc(WORDS[k] || "")}`; d.hidden = false;
+});
+document.addEventListener("keydown", (e) => {
+  if (st.done || e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowUp") { e.preventDefault(); setVal((st.vals[st.i] ?? 0) + 1); }
+  if (e.key === "ArrowDown") { e.preventDefault(); setVal((st.vals[st.i] ?? 0) - 1); }
+});
+$("words").innerHTML = Object.keys(WORDS).map((k) => `<dt>${esc(k)}</dt><dd>${esc(WORDS[k])}</dd>`).join("");
+const ro = new ResizeObserver(draw); ro.observe(svg);
+show();
+}
+</script>
+</body>
+</html>
